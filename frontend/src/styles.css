@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. A deep teal page that brightens towards the bottom, frosted
+  day columns, and plain white cards. Subject colours live in src/data.ts so a
+  new subject is one line there, not a token here.
+*/
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Page */
+  --color-teal-950: #02514d;
+  --color-teal-900: #03615c;
+  --color-teal-700: #0b8078;
+  --color-teal-500: #19a093;
+  --color-ink: #10201f;
+  --color-ink-soft: #566463;
+  /* Decorative only (icons, rules); too light for text on white. */
+  --color-ink-faint: #8d9a99;
+
+  /* Surfaces */
+  --color-column: rgb(255 255 255 / 0.17);
+  --color-column-edge: rgb(255 255 255 / 0.16);
+  --color-column-hot: rgb(255 255 255 / 0.28);
+  --color-card: #ffffff;
+  --color-line: #e7eceb;
+
+  /* Pills and accents */
+  --color-lavender: #eeebfb;
+  --color-lavender-ink: #1d1a33;
+  --color-flag: #fff4e5;
+  --color-flag-ink: #c2410c;
+  --color-today: #8b5cf6;
+  --color-danger: #dc2626;
+  --color-success: #166534;
+  --color-success-soft: #e3f5ec;
+
+  --radius-chip: 9px;
+  --radius-card: 13px;
+  --radius-column: 18px;
+  --radius-dialog: 22px;
+
+  --shadow-card: 0 1px 2px rgb(4 40 38 / 0.08), 0 2px 8px -2px rgb(4 40 38 / 0.1);
+  --shadow-card-hover: 0 2px 4px rgb(4 40 38 / 0.08), 0 14px 28px -10px rgb(4 40 38 / 0.35);
+  --shadow-lift: 0 30px 60px -18px rgb(2 40 38 / 0.55), 0 8px 18px -6px rgb(2 40 38 / 0.3);
+  --shadow-pill: 0 10px 30px -10px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.08);
+  --shadow-pop: 0 18px 40px -12px rgb(2 30 28 / 0.4), 0 0 0 1px rgb(2 30 28 / 0.06);
+
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-breathe: breathe 8s ease-in-out infinite;
+
+  /* Motion: CSS durations and easings. Springs live in src/app/motion.ts. */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(139 92 246 / 0.55); }
+    50% { box-shadow: 0 0 0 4px rgb(139 92 246 / 0); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.94); opacity: 0.55; }
+    50% { transform: scale(1.06); opacity: 0.9; }
+  }
+  @keyframes drift {
+    from { transform: translate3d(-6%, -4%, 0) scale(1); }
+    to { transform: translate3d(6%, 4%, 0) scale(1.12); }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-teal-900);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--color-teal-900) 0%, #06716b 45%, var(--color-teal-500) 100%);
+    background-attachment: fixed;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(255 255 255 / 0.3);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline-offset: 2px;
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-teal-700);
+  }
+  /* The style guide pins states on with data-force. */
+  [data-force='focus'] {
+    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline-offset: 2px;
+  }
+  .on-light [data-force='focus'] {
+    outline-color: var(--color-teal-700);
+  }
+  [data-force='active'] {
+    transform: scale(0.97) !important;
+  }
+  /* Field controls draw their own focus ring. */
+  .on-light input:focus-visible {
+    outline: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The day row: snap to columns, fade out at both edges, no scrollbar. */
+@utility board-scroller {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--board-pad);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &[data-panning='true'] {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* Printing the week: drop the teal page and every control. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #10201f;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
