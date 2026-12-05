@@ -32,8 +32,8 @@ import { addDays, type ISODate } from './lib/dates'
 // of lessons and exams, so the interface, the subjects and the exam vocabulary follow it.
 
 export const copy = {
-  brand: 'Mianatra',
-  headline: 'Mianatra',
+  brand: 'Revisio',
+  headline: 'Revisio',
   subcopy: 'Répartis tes révisions sur les jours qui précèdent chaque épreuve.',
   cta: 'Commencer mon planning',
   planTitle: 'Planifier une épreuve',

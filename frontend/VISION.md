@@ -1,4 +1,4 @@
-# Vision — Mianatra, un planificateur de révisions pour les jeunes de Madagascar
+# Vision — Revisio, un planificateur de révisions pour les jeunes de Madagascar
 
 Ce document fige la référence du projet avant les adaptations : ce que disent les
 données sur la scolarité malgache, ce que cela change pour l'application, et ce
@@ -106,7 +106,7 @@ matières et des épreuves tel qu'il est employé en classe.
 | Avant | Après | Pourquoi |
 | --- | --- | --- |
 | Anglais | Français | langue des cours et des examens |
-| « Study Planner » | **Mianatra** | court, compris partout à Madagascar |
+| « Study Planner » | **Revisio** | court, évocateur de révision, prononçable en français |
 | Chimie, Biologie, Anglais, Histoire… | Malagasy, Français, Anglais, Mathématiques, Physique-Chimie, SVT, Histoire-Géographie, Philosophie | programme réel du collège/lycée |
 | « test », « revision » | « épreuve », « révision », « annales » | vocabulaire de classe |
 | Échantillon sur la Première Guerre mondiale | échantillon bac blanc / BEPC (génétique, dissertation, annales) | parlant pour un élève malgache |

@@ -16,8 +16,8 @@ import { uid } from './format'
 
 // Everything lives in this browser's localStorage under one key. Swap load and
 // the save effect for API calls to keep plans in a database instead.
-const KEY = 'study-planner:v2'
-const LEGACY_KEY = 'study-planner:v1'
+const KEY = 'revisio:v2'
+const LEGACY_KEYS = ['study-planner:v2', 'study-planner:v1'] as const
 
 export type State = {
   items: Item[]
@@ -173,10 +173,21 @@ function load(today: ISODate): State {
         }
       }
     }
-    // Round-one saves only had cards; keep them and add the default subjects.
-    const legacy = localStorage.getItem(LEGACY_KEY)
-    if (legacy) {
-      const parsed = JSON.parse(legacy) as { items?: Item[] }
+    // Migration : on lit les anciennes clés sans les supprimer, pour ne pas
+    // perdre les plannings déjà enregistrés dans le navigateur.
+    for (const legacyKey of LEGACY_KEYS) {
+      const legacy = localStorage.getItem(legacyKey)
+      if (!legacy) continue
+      const parsed = JSON.parse(legacy) as Partial<State> & { items?: Item[] }
+      if (Array.isArray(parsed.items) && Array.isArray(parsed.subjects)) {
+        return {
+          items: parsed.items,
+          subjects: parsed.subjects,
+          log: Array.isArray(parsed.log) ? parsed.log : [],
+          settings: { ...defaultSettings, ...parsed.settings },
+        }
+      }
+      // Les toutes premières sauvegardes n'avaient que les cartes.
       if (Array.isArray(parsed.items)) return { ...emptyState(), items: parsed.items }
     }
   } catch {

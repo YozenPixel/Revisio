@@ -57,7 +57,7 @@ const colorTokens = [
 ] as const
 
 const typeScale = [
-  { name: 'Titre d’affiche', cls: 'text-[69px] leading-[1.08] font-bold tracking-[-0.03em]', spec: '69 / 700 / -3 %', sample: 'Mianatra' },
+  { name: 'Titre d’affiche', cls: 'text-[69px] leading-[1.08] font-bold tracking-[-0.03em]', spec: '69 / 700 / -3 %', sample: 'Revisio' },
   { name: 'Titre de page', cls: 'text-[46px] leading-[1.08] font-bold tracking-[-0.03em]', spec: '46 / 700 / -3 %', sample: 'Progrès' },
   { name: 'Chiffre clé', cls: 'text-[30px] leading-[1.15] font-bold tracking-[-0.03em]', spec: '30 / 700', sample: '4 h 20' },
   { name: 'Titre de section', cls: 'text-[19px] font-semibold tracking-[-0.02em]', spec: '19 / 600', sample: 'Planifier une épreuve' },
@@ -240,7 +240,7 @@ export function StyleGuide() {
     <PageShell wide>
       <PageHeader
         title={copy.styleguideTitle}
-        intro="Jetons et composants de Mianatra, rendus par les composants que l’application utilise. Un seul thème : page sarcelle, cartes blanches."
+        intro="Jetons et composants de Revisio, rendus par les composants que l’application utilise. Un seul thème : page sarcelle, cartes blanches."
       />
       <nav aria-label="Sections du guide de style" className="flex flex-wrap gap-1.5">
         {sections.map(([id, label]) => (

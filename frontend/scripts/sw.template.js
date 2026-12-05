@@ -1,4 +1,4 @@
-/* Service worker de Mianatra.
+/* Service worker de Revisio.
  *
  * Ce fichier n'est pas servi tel quel : scripts/postbuild.mjs le copie dans
  * dist/client/sw.js en remplissant ses deux marqueurs par les valeurs exactes
@@ -11,7 +11,7 @@
  */
 
 const VERSION = '__VERSION__'
-const CACHE = `mianatra-${VERSION}`
+const CACHE = `revisio-${VERSION}`
 const SHELL = '/index.html'
 const PRECACHE = __PRECACHE__
 
@@ -41,7 +41,9 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys()
       await Promise.all(
-        keys.filter((key) => key.startsWith('mianatra-') && key !== CACHE).map((key) => caches.delete(key)),
+        keys
+          .filter((key) => (key.startsWith('revisio-') || key.startsWith('mianatra-')) && key !== CACHE)
+          .map((key) => caches.delete(key)),
       )
       await self.clients.claim()
     })(),
