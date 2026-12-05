@@ -1,0 +1,72 @@
+// Base de contenu public de Revisio. Rien de personnel ici : les plannings,
+// matières et réglages de l’élève restent dans le localStorage du navigateur.
+//
+// Développement : SQLite. Production : PostgreSQL — il suffit de changer
+// `provider` et `DATABASE_URL`, les modèles n'utilisent aucun type spécifique.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Année scolaire officielle. Une ligne par année, mise à jour côté serveur.
+model SchoolYear {
+  id        String   @id
+  label     String
+  from      String // AAAA-MM-JJ
+  to        String // AAAA-MM-JJ
+  updatedAt DateTime @updatedAt
+  periodes  Periode[]
+  pauses    Pause[]
+  examens   Examen[]
+
+  @@map("school_years")
+}
+
+/// Période d'enseignement (bimestre) : ce que le ministère appelle « période ».
+model Periode {
+  id     String     @id @default(cuid())
+  yearId String
+  year   SchoolYear @relation(fields: [yearId], references: [id], onDelete: Cascade)
+  n      Int
+  from   String
+  to     String
+
+  @@unique([yearId, n])
+  @@index([yearId])
+  @@map("periodes")
+}
+
+/// Vacances et pauses entre deux périodes.
+model Pause {
+  id     String     @id @default(cuid())
+  yearId String
+  year   SchoolYear @relation(fields: [yearId], references: [id], onDelete: Cascade)
+  label  String
+  from   String
+  to     String
+
+  @@index([yearId])
+  @@map("pauses")
+}
+
+/// Session d'examen national (CEPE, BEPC, Baccalauréat).
+model Examen {
+  id     String     @id @default(cuid())
+  yearId String
+  year   SchoolYear @relation(fields: [yearId], references: [id], onDelete: Cascade)
+  slug   String // identifiant stable côté frontend : "cepe", "bepc", "bac"
+  name   String
+  detail String
+  date   String // AAAA-MM-JJ
+  /// Date non encore confirmée par le ministère.
+  approx Boolean @default(false)
+
+  @@unique([yearId, slug])
+  @@index([yearId])
+  @@map("examens")
+}
