@@ -1,0 +1,4 @@
+# Origine du backend Fastify. Copier ce fichier en .dev.vars (non versionné).
+# Laisser vide ou supprimer la variable désactive le proxy /api : l'application
+# utilise alors son calendrier embarqué et reste pleinement fonctionnelle.
+API_ORIGIN=http://localhost:3000

@@ -4,6 +4,11 @@ import type { ISODate } from './dates'
 // périodes d'enseignement (bimestres) rather than trimesters, with short and
 // frequent breaks. Dates below are the official ones for 2026-2027 and the
 // national exam sessions announced by the ministry.
+//
+// These values are also the offline fallback: the backend serves the same
+// calendar on GET /api/calendar, and the app keeps working when it cannot be
+// reached (bus, no data plan). Update both places when the ministry publishes
+// a new year.
 
 export type Periode = { n: number; from: ISODate; to: ISODate }
 export type Pause = { label: string; from: ISODate; to: ISODate }
@@ -15,6 +20,14 @@ export type Examen = {
   date: ISODate
   /** The ministry has not published the exact date yet. */
   approx?: boolean
+}
+
+/** Payload of GET /api/calendar, and the shape used everywhere in the app. */
+export type Calendar = {
+  schoolYear: { label: string; from: ISODate; to: ISODate }
+  periodes: Periode[]
+  pauses: Pause[]
+  examens: Examen[]
 }
 
 export const schoolYear = { label: '2026 – 2027', from: '2026-09-07', to: '2027-06-30' }
@@ -40,17 +53,20 @@ export const examens: Examen[] = [
   { id: 'bac', name: 'Baccalauréat', detail: 'Séries A, C et D', date: '2027-07-12', approx: true },
 ]
 
+/** The calendar bundled with the app, used until (or instead of) the API. */
+export const bundledCalendar: Calendar = { schoolYear, periodes, pauses, examens }
+
 /** The période a day falls in, or null during the holidays. */
-export function periodeFor(date: ISODate): Periode | null {
-  return periodes.find((p) => date >= p.from && date <= p.to) ?? null
+export function periodeFor(date: ISODate, calendar: Calendar = bundledCalendar): Periode | null {
+  return calendar.periodes.find((p) => date >= p.from && date <= p.to) ?? null
 }
 
 /** The break a day falls in, or null during term time. */
-export function pauseFor(date: ISODate): Pause | null {
-  return pauses.find((p) => date >= p.from && date <= p.to) ?? null
+export function pauseFor(date: ISODate, calendar: Calendar = bundledCalendar): Pause | null {
+  return calendar.pauses.find((p) => date >= p.from && date <= p.to) ?? null
 }
 
 /** The next national exam on or after today, if the year's dates are known. */
-export function nextExamen(today: ISODate): Examen | null {
-  return examens.find((e) => e.date >= today) ?? null
+export function nextExamen(today: ISODate, calendar: Calendar = bundledCalendar): Examen | null {
+  return calendar.examens.find((e) => e.date >= today) ?? null
 }

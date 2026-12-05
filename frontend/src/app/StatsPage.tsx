@@ -15,8 +15,9 @@ import { ReadinessMeter } from '../components/ReadinessMeter'
 import { copy, type Item, type LogEntry, type Settings } from '../data'
 import { cx } from '../lib/cx'
 import { addDays, dayLabel, dayRange, diffDays, fromISO, longDayLabel, shortDayLabel, type ISODate } from '../lib/dates'
-import { nextExamen, pauseFor, periodeFor, schoolYear } from '../lib/calendrier'
+import { nextExamen, pauseFor, periodeFor } from '../lib/calendrier'
 import { formatDuration } from '../lib/format'
+import { useCalendar } from '../lib/useCalendar'
 import { countdown, minutesBySubject, minutesOn, readiness, streak } from '../lib/insights'
 import { navigate } from '../lib/router'
 import { useSubjects } from '../lib/subjects'
@@ -40,11 +41,12 @@ export function StatsPage({
   onPlan: () => void
 }) {
   const { get } = useSubjects()
+  const calendar = useCalendar()
   const [range, setRange] = useState<Range>('Semaine')
   const from = range === 'Semaine' ? addDays(today, -6) : range === '30 jours' ? addDays(today, -29) : null
-  const periode = periodeFor(today)
-  const pause = pauseFor(today)
-  const prochain = nextExamen(today)
+  const periode = periodeFor(today, calendar)
+  const pause = pauseFor(today, calendar)
+  const prochain = nextExamen(today, calendar)
 
   const bySubject = useMemo(() => minutesBySubject(log, from, today), [log, from, today])
   const total = [...bySubject.values()].reduce((a, b) => a + b, 0)
@@ -168,7 +170,7 @@ export function StatsPage({
         />
       </Panel>
 
-      <Panel title="Repères de l’année" className="mt-3.5" action={<span className="text-[13px] text-ink-soft">Année scolaire {schoolYear.label}</span>}>
+      <Panel title="Repères de l’année" className="mt-3.5" action={<span className="text-[13px] text-ink-soft">Année scolaire {calendar.schoolYear.label}</span>}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-[12px] bg-[#f3f6f6] p-3 shadow-[inset_0_0_0_1px_#e3e9e9]">
             <p className="text-[13px] font-medium text-ink-soft">Période en cours</p>

@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "study-planner",
+  "name": "revisio",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-09-29",
   "assets": {
@@ -8,5 +8,8 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": true
   },
+  // Renseigner l'origine du backend en production (ou laisser vide pour servir
+  // uniquement le calendrier embarqué). En développement : .dev.vars.
+  "vars": { "API_ORIGIN": "" },
   "observability": { "enabled": true }
 }
