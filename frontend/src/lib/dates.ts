@@ -99,5 +99,9 @@ export function weekSpanLabel(start: ISODate): string {
 }
 
 export function isISODate(s: string | null): s is ISODate {
-  return !!s && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(fromISO(s).getTime())
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  // `new Date` accepts 31 February and rolls it over to March, so check the
+  // round trip instead of only asking whether the date is valid.
+  const d = fromISO(s)
+  return !Number.isNaN(d.getTime()) && toISO(d) === s
 }

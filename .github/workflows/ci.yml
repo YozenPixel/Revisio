@@ -55,7 +55,7 @@ jobs:
         run: bun run build
 
   frontend:
-    name: Frontend · typecheck + build
+    name: Frontend · typecheck + tests + build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -80,6 +80,9 @@ jobs:
 
       - name: Typecheck
         run: bun run typecheck
+
+      - name: Tests
+        run: bun run test
 
       - name: Build
         run: bun run build

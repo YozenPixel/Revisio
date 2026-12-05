@@ -34,7 +34,9 @@ identité malgache assumée dans le nom. Les choix qui en découlent :
 - **Hors ligne pour de vrai** : le planning vit dans `localStorage` et un
   service worker garde l'application elle-même en mémoire. Après une première
   ouverture avec du réseau, elle démarre sans connexion — utile quand l'électricité
-  revient mais que le forfait data est épuisé.
+  revient mais que le forfait data est épuisé. Le manifeste
+  (`public/manifest.webmanifest`) et ses icônes la rendent installable sur
+  l'écran d'accueil Android, sans passer par un store.
 
 ## Au-delà du tableau
 
@@ -75,6 +77,7 @@ identité malgache assumée dans le nom. Les choix qui en découlent :
 bun install
 bun run dev        # http://localhost:5182 (Vite + le Worker dans workerd)
 bun run build      # dist/client (assets) + dist/revisio/index.js (Worker)
+bun run test       # tests des fonctions pures (plan, dates, insights)
 bun run typecheck  # tsc --noEmit
 ```
 
@@ -130,6 +133,9 @@ Sans Bun, `npm install` puis `npx vite` fonctionnent aussi, mais cela crée un
   Les pages sont servies par le réseau d'abord (une nouvelle version apparaît
   donc dès qu'il y a du réseau) et par le cache hors ligne ; les fichiers, dont
   le nom contient une empreinte, viennent du cache d'abord.
+- `public/manifest.webmanifest` et `public/icons/` décrivent l'application
+  installable : nom, couleurs, icônes 192/512 et variante maskable. Ils sont
+  précachés avec le reste du build par `postbuild.mjs`.
 
 Pour essayer le mode hors ligne en local : `bun run build`, puis servir
 `dist/client` (par exemple `npx serve dist/client`), ouvrir la page, puis couper

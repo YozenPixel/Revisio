@@ -113,12 +113,10 @@ matières et des épreuves tel qu'il est employé en classe.
 | Dates `en-GB` | `fr-FR` | format de date local |
 | Police Inter via Google Fonts | pile système | coupures, data chère, premier rendu |
 | Aucun repère de l'année | périodes et examens officiels 2026-2027 | l'élève voit où il en est |
+| Aucune installation possible | manifeste et icônes PWA | ajout à l'écran d'accueil, sans store |
 
 ## 4. Ce qui n'est pas fait, et pourquoi
 
-- **Hors-ligne complet (service worker)** : le planning survit déjà à une
-  coupure (données locales) ; rendre l'application installable hors-ligne est la
-  prochaine étape utile, mais c'est un chantier à part.
 - **Malagache dans l'interface** : le choix est le français, langue des épreuves.
   Une bascule malgache serait une fonctionnalité à part entière, à faire avec des
   locuteurs natifs plutôt qu'en traduction automatique.

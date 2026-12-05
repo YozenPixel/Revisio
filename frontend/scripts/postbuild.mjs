@@ -2,7 +2,7 @@
 // (fichiers cachés et source maps), puis écrit le service worker avec la liste
 // exacte des fichiers de ce build, pour que l'application marche hors ligne.
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -34,6 +34,16 @@ function walk(dir, base = dir, out = []) {
 }
 
 clean(dist)
+
+// Le manifeste fait partie du contrat de build : une icône absente ferait
+// échouer l'installation chez l'élève sans aucun message visible.
+const manifestFile = join(client, 'manifest.webmanifest')
+if (!existsSync(manifestFile)) throw new Error('manifest.webmanifest manquant dans le build')
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
+for (const icon of manifest.icons ?? []) {
+  const iconFile = join(client, icon.src.replace(/^\//, ''))
+  if (!existsSync(iconFile)) throw new Error(`icône du manifeste manquante : ${icon.src}`)
+}
 
 // La coquille d'abord : c'est elle que les navigations hors ligne retrouvent.
 const files = walk(client).filter((file) => file !== 'sw.js')
